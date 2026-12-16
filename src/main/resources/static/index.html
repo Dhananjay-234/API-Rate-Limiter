@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>APIRateLimiter</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <header>
+        <div class="brand">
+            <div class="logo" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+            </div>
+            <div>
+                <h1>APIRateLimiter</h1>
+                <p>Token-bucket reverse proxy</p>
+            </div>
+        </div>
+
+        <div class="algo">Token Bucket</div>
+    </header>
+
+    <main>
+
+        <!-- CREATE PROTECTED API -->
+        <section class="card">
+            <div class="heading">
+                <h2>Configure Proxy</h2>
+                <span class="endpoint-tag">POST /api/protect</span>
+            </div>
+
+            <div class="form">
+                <label for="url">Original API Endpoint</label>
+                <input
+                    id="url"
+                    type="url"
+                    placeholder="https://httpbin.org/get"
+                >
+
+                <div class="row">
+                    <div>
+                        <label for="capacity">Bucket Capacity</label>
+                        <input
+                            id="capacity"
+                            type="number"
+                            min="1"
+                            placeholder="10"
+                        >
+                        <span class="field-hint">Max tokens stored</span>
+                    </div>
+
+                    <div>
+                        <label for="refillRate">Refill Rate <span>(tokens / sec)</span></label>
+                        <input
+                            id="refillRate"
+                            type="number"
+                            min="0"
+                            step="0.1"
+                            placeholder="2"
+                        >
+                        <span class="field-hint">Tokens added per second</span>
+                    </div>
+                </div>
+
+                <button id="generateBtn" type="button" onclick="generateAPI()">
+                    Generate Protected URL
+                </button>
+            </div>
+
+            <div id="generated" class="generated hidden">
+                <label>Protected Endpoint</label>
+                <div class="url">
+                    <span id="protectedUrl"></span>
+                    <button type="button" onclick="copyURL()">Copy</button>
+                </div>
+                <div id="copyMessage"></div>
+            </div>
+        </section>
+
+        <!-- TEST PROTECTED API -->
+        <section class="card">
+            <div class="heading">
+                <h2>Bucket Monitor</h2>
+                <div class="live">
+                    <span></span>
+                    Live
+                </div>
+            </div>
+
+            <div class="monitor">
+                <div class="token-panel">
+                    <div class="token-info">
+                        <label>Available Tokens</label>
+                        <div class="tokens">
+                            <strong id="tokens">—</strong>
+                            <span>/ <b id="capacityDisplay">—</b></span>
+                        </div>
+                        <div class="bar">
+                            <div id="tokenBar"></div>
+                        </div>
+                    </div>
+                    <div class="state" id="statusDot"></div>
+                </div>
+
+                <div class="stats">
+                    <div>
+                        <span>Refill Rate</span>
+                        <strong id="refillDisplay">—</strong>
+                    </div>
+                    <div>
+                        <span>Last Request</span>
+                        <strong id="latency">—</strong>
+                    </div>
+                    <div>
+                        <span>Next Refill</span>
+                        <strong id="nextRefill">—</strong>
+                    </div>
+                </div>
+
+                <button id="checkBtn" class="check" type="button" onclick="checkAPI()" disabled>
+                    Send Test Request
+                </button>
+
+                <div id="response" class="response">
+                    <span>Waiting for your first request...</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <span>APIRateLimiter</span>
+        <span>Java • Spring Boot</span>
+    </footer>
+
+</div>
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>
